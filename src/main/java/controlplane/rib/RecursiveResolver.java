@@ -50,7 +50,7 @@ public class RecursiveResolver {
             ResolutionTreeNode parentNode
     ) {
         int notSeenNetworks = Controller.bddManager.minus(route.getPrefixesBdd(), seenNetworks);
-        if (notSeenNetworks == 0 || depth > MAX_DEPTH) {
+        if (depth > MAX_DEPTH || (depth > 0 && notSeenNetworks == 0)) {
             // Don't enter a resolution loop
             return false;
         }
