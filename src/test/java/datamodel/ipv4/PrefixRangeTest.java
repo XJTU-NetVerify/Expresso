@@ -6,6 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import datamodel.Range;
 import main.Controller;
+import org.junit.After;
 import org.junit.Test;
 
 import java.io.FileReader;
@@ -19,6 +20,13 @@ import java.util.stream.Stream;
 import static org.junit.Assert.assertEquals;
 
 public class PrefixRangeTest {
+  @After
+  public void cleanUpBddManager() {
+    Controller.bddManager.getBDD().cleanup();
+    Controller.bddManagerStack.clear();
+    Controller.bddManager = null;
+  }
+
   @Test
   public void testToPrefixes() {
     Controller.pushBDDManager(new BddManager());
